@@ -1,0 +1,1 @@
+investigate photo-api using pod descriptions,events,current and previous logs,application source,kubernetes manifests, endpoint checks and RBAC diagnostics,identify all root causes without modifying files
