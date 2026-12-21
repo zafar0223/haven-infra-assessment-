@@ -1,0 +1,1 @@
+Generate complete app/access_control.py and tests/test_access_control.py implementing landlord-account authorisation with the existing signature and fixtures.Test own-account access, cross-account denial and missing or ambigous relationships.Preserve models and seed data,execute tests and resolve failures
