@@ -1,0 +1,1 @@
+the parser may accept unrelated JSON as a compliment Terraform plan.Verify this defect,generate complete corrected scripts/cost_tag_check.py and tests/test_cost_tag_check.py with regression coverage while preservig the valid empty-plan handling and rerun all tests
