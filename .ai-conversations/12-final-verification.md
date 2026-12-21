@@ -1,0 +1,1 @@
+Execute the complete Pthon test suite,Kubernetes verification,Terraform compliance checks and MCP protocol tests.Verify protected files against the original template commit and confirm all assessment deliverables.Generate complete README.md preserving original domain odel and requirements while documents implementation and usage
