@@ -1,0 +1,1 @@
+Implement the diagnosed kubernetes fixes.Generate complete k8s/deployment.yaml,k8s/service.yaml,k8s/role.yaml and k8s/rolebinding.yaml.Apply the manifests,verify rollout,RBAC and service Connectivity,Capture the connected pod description using shell command and tee,and resolve failure.Preserve service/.

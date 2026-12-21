@@ -68,3 +68,63 @@ Events:
   Warning  Unhealthy  34s                 kubelet            Readiness probe failed: Get "http://10.244.0.5:8080/health": dial tcp 10.244.0.5:8080: connect: connection refused
   Warning  Unhealthy  29s (x14 over 75s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 404
 ```
+
+## After fixes — Corrected pod description
+
+```text
+$ kubectl -n haven describe pod -l app=photo-api
+Name:             photo-api-56f8f877dc-z4bbs
+Namespace:        haven
+Priority:         0
+Service Account:  photo-api
+Node:             haven-control-plane/172.18.0.2
+Start Time:       Mon, 21 Dec 2026 03:36:44 +0000
+Labels:           app=photo-api
+                  pod-template-hash=56f8f877dc
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:           10.244.0.6
+Controlled By:  ReplicaSet/photo-api-56f8f877dc
+Containers:
+  photo-api:
+    Container ID:   containerd://b4f41d23ef0352ea4d656a32041b1062ba27337f87c4734947d898f19b45ec3f
+    Image:          haven/photo-api:dev
+    Image ID:       docker.io/library/import-2026-12-21@sha256:45d270dcc24969c6f390ae850f2b7c8ef1ba43f0907bde979f7a646cc6b8e900
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Mon, 21 Dec 2026 03:36:45 +0000
+    Ready:          True
+    Restart Count:  0
+    Liveness:       http-get http://:8080/healthz delay=5s timeout=1s period=5s #success=1 #failure=3
+    Readiness:      http-get http://:8080/ready delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-5fpf5 (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  kube-api-access-5fpf5:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  2m27s  default-scheduler  Successfully assigned haven/photo-api-56f8f877dc-z4bbs to haven-control-plane
+  Normal  Pulled     2m26s  kubelet            Container image "haven/photo-api:dev" already present on machine
+  Normal  Created    2m26s  kubelet            Created container photo-api
+  Normal  Started    2m26s  kubelet            Started container photo-api
+```
