@@ -1,0 +1,1 @@
+generate complete mcp_servicer/init.py, mcp_server/servcer.py,requirements.txt and tests/test_mcp_server.py using the official MCP python sdk.Expose one check_plan tool returnning misssing resource addresses,reuse the cost parser,restrict file access and validate inputs.Install dependencies and execute-unit and studio protocol tests.
