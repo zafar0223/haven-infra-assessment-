@@ -1,0 +1,1 @@
+Generate complete DESIGN_NOTES.md answering every original questions using the implemented solutions,including the exact idempotency key,MCP transport,access restrictions,untrusted input handling and design alternatives
