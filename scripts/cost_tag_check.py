@@ -34,6 +34,16 @@ def check_plan(plan_path: str) -> int:
     with open(plan_path, encoding="utf-8") as stream:
         plan = json.load(stream)
 
+    findings = find_missing_tags(plan)
+
+    for address in sorted(findings):
+        print(f"{address}: missing or blank landlord_account_id")
+
+    return 1 if findings else 0
+
+
+def find_missing_tags(plan: dict) -> list[str]:
+    """Return sorted unique resource addresses missing billing tags."""
     findings = set()
 
     for resource in plan.get("resource_changes", []):
@@ -58,10 +68,7 @@ def check_plan(plan_path: str) -> int:
         if not isinstance(account, str) or not account.strip():
             findings.add(resource["address"])
 
-    for address in sorted(findings):
-        print(f"{address}: missing or blank landlord_account_id")
-
-    return 1 if findings else 0
+    return sorted(findings)
 
 
 if __name__ == "__main__":
