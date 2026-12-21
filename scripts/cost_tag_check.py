@@ -31,8 +31,49 @@ def check_plan(plan_path: str) -> int:
     Returns an exit code: 0 if every taggable resource being created/changed has a non-blank
     `landlord_account_id`, non-zero otherwise.
     """
-    raise NotImplementedError("Implement this.")
+    with open(plan_path, encoding="utf-8") as stream:
+        plan = json.load(stream)
+
+    findings = set()
+
+    for resource in plan.get("resource_changes", []):
+        change = resource["change"]
+
+        if not {"create", "update"}.intersection(change["actions"]):
+            continue
+
+        after = change.get("after")
+
+        if not isinstance(after, dict) or "tags" not in after:
+            continue
+
+        tags = after.get("tags_all", after["tags"])
+
+        account = (
+            tags.get("landlord_account_id")
+            if isinstance(tags, dict)
+            else None
+        )
+
+        if not isinstance(account, str) or not account.strip():
+            findings.add(resource["address"])
+
+    for address in sorted(findings):
+        print(f"{address}: missing or blank landlord_account_id")
+
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":
-    sys.exit(check_plan(sys.argv[1]))
+    if len(sys.argv) != 2:
+        print(
+            "Usage: python scripts/cost_tag_check.py PLAN.json",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
+    try:
+        sys.exit(check_plan(sys.argv[1]))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(f"Cannot check plan: {exc}", file=sys.stderr)
+        sys.exit(2)
