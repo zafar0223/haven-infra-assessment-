@@ -1,0 +1,1 @@
+Execute scripts/verify_b0.sh, verify the application and protected source files and generate complete B0.md documenting each root cause,investigation method, corrrection and actual verification results.
