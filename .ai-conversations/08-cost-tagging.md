@@ -1,0 +1,1 @@
+Generate complete scripts/cost_tag_check.py and tests/test_cost_tag.py following the original docstring and signature implement generic resource parsing, effective-tag precedence findings and CLI exit codes.Execute tests,repeated checks and modifies fixture-copy demonstrations.Preserve fixtures/plan.json.
